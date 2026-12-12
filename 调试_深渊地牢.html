@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>深渊地牢 · 调试页</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #05070d; display: flex; flex-direction: column; align-items: center; }
+  #画布 { display: block; margin-top: 8px; }
+  #错误簿 {
+    position: fixed; left: 4px; bottom: 4px; max-width: 660px; max-height: 240px; overflow: hidden;
+    color: #4ade80; font: 11px monospace; white-space: pre; background: #000c; padding: 4px; z-index: 99;
+  }
+</style>
+</head>
+<body data-游戏="深渊地牢_游戏.jsh?v=039a" data-标题="深渊地牢">
+  <canvas id="画布"></canvas>
+  <div id="提示" style="display:none;"></div>
+  <div id="错误簿"></div>
+  <script>
+    (function () {
+      var 簿 = ['钩子装好'];
+      ['log', 'warn', 'error'].forEach(function (k) {
+        var 原 = console[k].bind(console);
+        console[k] = function () {
+          var 行 = k + ': ' + Array.prototype.map.call(arguments, function (x) {
+            try { return typeof x === 'string' ? x : JSON.stringify(x); } catch (_) { return String(x); }
+          }).join(' ');
+          簿.push(行);
+          return 原.apply(null, arguments);
+        };
+      });
+      window.addEventListener('error', function (e) { 簿.push('onerror: ' + e.message + ' @' + e.lineno); });
+      window.addEventListener('unhandledrejection', function (e) { 簿.push('rejection: ' + ((e.reason && e.reason.message) || e.reason)); });
+      setInterval(function () {
+        document.getElementById('错误簿').textContent = 簿.slice(-40).join('\n');
+      }, 200);
+    })();
+  </script>
+  <script src="游戏启动.js"></script>
+</body>
+</html>

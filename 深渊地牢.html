@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>深渊地牢 · 基石</title>
+<!--
+  页面只负责「一块画布 + 一句 data-游戏」。启动逻辑在 游戏启动.js，
+  游戏逻辑一个字节都不在这里 —— 全在 深渊地牢_游戏.jsh（桌面窗口与页面跑同一份源码）。
+
+  ⚠️ 直接双击这个 .html 不行：file:// 下浏览器不让 fetch 相邻文件，也读不了 wasm。
+     要么 jishi 深渊地牢.jsh（自带只监听本机的小服务），要么放到站点上。
+-->
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 12px;
+    background: #05070d; color: #94a3b8; user-select: none;
+    font: 14px/1.6 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  #画布 {
+    display: block; border-radius: 12px; background: #05070d;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .6), 0 0 0 1px #1e293b inset;
+    /* 画布逻辑尺寸由「图形.准备」定（880×600）；小屏幕按比例缩 */
+    max-width: 96vw; max-height: 82vh;
+  }
+  #提示 {
+    display: none; max-width: 680px; padding: 10px 14px; border-radius: 10px;
+    background: #3b1d1d; color: #fca5a5; white-space: pre-wrap;
+  }
+  #底注 { opacity: .7; font-size: 13px; }
+  kbd {
+    padding: 1px 6px; border-radius: 4px; border: 1px solid #334155;
+    background: #111827; color: #cbd5e1; font: inherit; font-size: 12px;
+  }
+</style>
+</head>
+<body data-游戏="深渊地牢_游戏.jsh?v=039a" data-标题="深渊地牢">
+  <canvas id="画布"></canvas>
+  <div id="提示"></div>
+  <div id="底注"><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> 或 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 ·
+    <kbd>空格</kbd> 开始 / 等待 / 下楼 · 撞怪即攻击 · <kbd>M</kbd> 静音</div>
+  <script src="游戏启动.js"></script>
+</body>
+</html>

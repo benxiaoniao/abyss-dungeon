@@ -12,7 +12,7 @@
 导入 路径
 导入 文本 为 文本库
 
-令 版本 = "1.1.0"
+令 版本 = "0.1.2"
 令 来源 = "发布/深渊地牢"
 令 存根 = "C:/Users/benxi/AppData/Local/Programs/jishi/bin/jishi-pack-stub.exe"
 

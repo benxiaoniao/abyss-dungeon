@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>深渊地牢 · 基石</title>
+<title>深牢余烬 · 基石</title>
 <!--
   页面只负责「一块画布 + 一句 data-游戏」。启动逻辑在 游戏启动.js，
-  游戏逻辑一个字节都不在这里 —— 全在 深渊地牢_游戏.jsh（桌面窗口与页面跑同一份源码）。
+  游戏逻辑一个字节都不在这里 —— 全在 深牢余烬_游戏.jsh（桌面窗口与页面跑同一份源码）。
 
   ⚠️ 直接双击这个 .html 不行：file:// 下浏览器不让 fetch 相邻文件，也读不了 wasm。
-     要么 jishi 深渊地牢.jsh（自带只监听本机的小服务），要么放到站点上。
+     要么 jishi 深牢余烬.jsh（自带只监听本机的小服务），要么放到站点上。
 -->
 <style>
   :root { color-scheme: dark; }
@@ -38,7 +38,7 @@
   }
 </style>
 </head>
-<body data-游戏="深渊地牢_游戏.jsh?v=039a" data-标题="深渊地牢">
+<body data-游戏="深牢余烬_游戏.jsh?v=039a" data-标题="深牢余烬">
   <canvas id="画布"></canvas>
   <div id="提示"></div>
   <div id="底注"><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> 或 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 ·

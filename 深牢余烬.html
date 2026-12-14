@@ -25,7 +25,10 @@
     display: block; border-radius: 12px; background: #05070d;
     box-shadow: 0 12px 40px rgba(0, 0, 0, .6), 0 0 0 1px #1e293b inset;
     /* 画布逻辑尺寸由「图形.准备」定（1200×933），小屏幕按比例缩 */
-    max-width: 96vw; max-height: 96vh;
+    /* 16:10 画布：宽度同时受 96vw 与 96vh 的高约束（1200/933≈1.286 → 96vh 宽上限约 123vh） */
+    width: min(96vw, 123vh) !important;
+    height: auto !important;
+    max-width: none; max-height: none;
   }
   #提示 {
     display: none; max-width: 680px; padding: 10px 14px; border-radius: 10px;
@@ -52,9 +55,20 @@
   }
   #名字输入:focus { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251,191,36,.22); }
   #名字层 .注 { margin-top: 8px; color: #6b7a94; font-size: 12px; }
+  /* R4：页面错误簿——引擎或脚本崩了别白屏，把第一手信息留在屏幕上 */
+  #错层 {
+    display: none; position: fixed; left: 18px; bottom: 18px; z-index: 40;
+    max-width: min(620px, 92vw); padding: 12px 14px; border-radius: 10px;
+    background: rgba(40, 12, 12, .96); border: 1px solid #7f1d1d; color: #fecaca;
+    font: 12px/1.5 Consolas, "Microsoft YaHei", monospace; white-space: pre-wrap;
+    box-shadow: 0 10px 30px rgba(0,0,0,.7); user-select: text;
+  }
+  #错层.开 { display: block; }
+  #错层 .头 { color: #fca5a5; font-weight: 700; margin-bottom: 6px; letter-spacing: 1px; }
+  #错层 .注 { color: #f87171; opacity: .85; margin-top: 6px; }
 </style>
 </head>
-<body data-游戏="深牢余烬_游戏.jsh?v=061a" data-标题="深牢余烬">
+<body data-游戏="深牢余烬_游戏.jsh?v=063d" data-标题="深牢余烬">
   <canvas id="画布"></canvas>
   <div id="提示"></div>
   <div id="底注"><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> 或 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 ·
@@ -90,9 +104,54 @@
       框.addEventListener('keydown', function (e) { e.stopPropagation(); });
     })();
   </script>
+  <!-- R4 错误簿：只显示、不拦键；按 Esc 或在面板上点 × 关掉 -->
+  <div id="错层"><div class="头">脚 下 踩 空 · 游 戏 报 错</div><div id="错文"></div>
+    <div class="注">存档不受影响（写档是原子的，坏了会回退备份）。把这段文字发给我就能查。Esc 关掉。</div></div>
+  <script>
+    (function () {
+      var 错层 = document.getElementById('错层');
+      var 错文 = document.getElementById('错文');
+      var 册 = [];
+      function 记(类, 内容) {
+        if (!错层 || !错文) return;
+        if (册.length >= 6) return;
+        册.push(类 + "：" + 内容);
+        错文.textContent = 册.join("\n\n");
+        错层.classList.add('开');
+      }
+      window.addEventListener('error', function (e) {
+        记('脚本', (e.message || '未知错误') + (e.filename ? ' @' + e.filename + ':' + e.lineno : ''));
+      });
+      window.addEventListener('unhandledrejection', function (e) {
+        记('异步', String(e.reason && e.reason.message ? e.reason.message : e.reason));
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && 错层 && 错层.classList.contains('开')) {
+          错层.classList.remove('开');
+          e.stopPropagation();
+        }
+      }, true);
+    })();
+  </script>
   <script src="游戏启动.js"></script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -68,7 +68,7 @@
   #错层 .注 { color: #f87171; opacity: .85; margin-top: 6px; }
 </style>
 </head>
-<body data-游戏="深牢余烬_游戏.jsh?v=0140" data-标题="深牢余烬">
+<body data-游戏="深牢余烬_游戏.jsh?v=0141" data-标题="深牢余烬">
   <canvas id="画布"></canvas>
   <div id="提示"></div>
   <div id="底注" style="display:none"><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> 或 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 ·
@@ -134,7 +134,7 @@
     })();
   </script>
   <!-- R4 第二刀：鼠标桥。页面把指针换算成 800×622 逻辑坐标，点击序号只增不减；游戏每帧读一次 -->
-  <input id="鼠标" type="hidden" value="-1,-1,0" />
+  <input id="鼠标" type="hidden" value="-1,-1,0,0" />
   <!-- R4：启动计时。引擎加载前记下起点，加载后每帧写当前时刻，游戏第 2 帧结算一次 -->
   <input id="启动用时" type="hidden" value="" />
   <script>
@@ -156,6 +156,7 @@
       var 鼠 = document.getElementById('鼠标');
       if (!画 || !鼠) return;
       var 序 = 0;
+      var 按下 = false;
       function 算(e) {
         var r = 画.getBoundingClientRect();
         if (!r.width || !r.height) return null;
@@ -168,11 +169,25 @@
         var p = 算(e);
         if (!p) return;
         if (点) 序 = 序 + 1;
-        鼠.value = p[0] + ',' + p[1] + ',' + 序;
+        鼠.value = p[0] + ',' + p[1] + ',' + 序 + ',' + (按下 ? 1 : 0);
       }
       画.addEventListener('pointermove', function (e) { 写(e, false); }, { passive: true });
-      画.addEventListener('pointerdown', function (e) { 写(e, true); }, { passive: true });
-      画.addEventListener('pointerleave', function () { 鼠.value = '-1,-1,' + 序; }, { passive: true });
+      画.addEventListener('pointerdown', function (e) {
+        按下 = true;
+        写(e, true);
+      }, { passive: true });
+      画.addEventListener('pointerup', function (e) {
+        按下 = false;
+        写(e, false);
+      }, { passive: true });
+      画.addEventListener('pointercancel', function () {
+        按下 = false;
+        鼠.value = '-1,-1,' + 序 + ',0';
+      }, { passive: true });
+      画.addEventListener('pointerleave', function () {
+        按下 = false;
+        鼠.value = '-1,-1,' + 序 + ',0';
+      }, { passive: true });
     })();
   </script>
   <script src="游戏启动.js"></script>

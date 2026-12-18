@@ -24,9 +24,9 @@
   #画布 {
     display: block; border-radius: 12px; background: #05070d;
     box-shadow: 0 12px 40px rgba(0, 0, 0, .6), 0 0 0 1px #1e293b inset;
-    /* 画布逻辑尺寸由「图形.准备」定（1200×933），小屏幕按比例缩 */
-    /* 16:10 画布：宽度同时受 96vw 与 96vh 的高约束（1200/933≈1.286 → 96vh 宽上限约 123vh） */
-    width: min(96vw, 123vh) !important;
+    /* 设计分辨率 1344×622（≈2.16:1 横屏，与微信小游戏同一份源码）；小屏幕按比例缩 */
+    /* 宽度同时受 96vw 与 96vh 的高约束（1344/622≈2.16 → 96vh 宽上限约 207vh） */
+    width: min(96vw, 207vh) !important;
     height: auto !important;
     max-width: none; max-height: none;
   }
@@ -68,7 +68,7 @@
   #错层 .注 { color: #f87171; opacity: .85; margin-top: 6px; }
 </style>
 </head>
-<body data-游戏="深牢余烬_游戏.jsh?v=0141" data-标题="深牢余烬">
+<body data-游戏="深牢余烬_游戏.jsh?v=0142" data-标题="深牢余烬">
   <canvas id="画布"></canvas>
   <div id="提示"></div>
   <div id="底注" style="display:none"><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> 或 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 ·
@@ -133,7 +133,7 @@
       }, true);
     })();
   </script>
-  <!-- R4 第二刀：鼠标桥。页面把指针换算成 800×622 逻辑坐标，点击序号只增不减；游戏每帧读一次 -->
+  <!-- R4 第二刀：鼠标桥。页面把指针换算成 1344×622 设计坐标（优先走引擎 视图()），点击序号只增不减；游戏每帧读一次 -->
   <input id="鼠标" type="hidden" value="-1,-1,0,0" />
   <!-- R4：启动计时。引擎加载前记下起点，加载后每帧写当前时刻，游戏第 2 帧结算一次 -->
   <input id="启动用时" type="hidden" value="" />
@@ -160,9 +160,17 @@
       function 算(e) {
         var r = 画.getBoundingClientRect();
         if (!r.width || !r.height) return null;
-        var x = (e.clientX - r.left) / r.width * 800;
-        var y = (e.clientY - r.top) / r.height * 622;
-        if (x < 0 || y < 0 || x > 800 || y > 622) return null;
+        var 引 = window.__基石引擎;
+        var v = 引 && typeof 引.视图 === 'function' ? 引.视图() : null;
+        var x, y;
+        if (v && v.缩放 && v.缩放y) {
+          x = (e.clientX - r.left - v.左) / v.缩放;
+          y = (e.clientY - r.top - v.上) / v.缩放y;
+        } else {
+          x = (e.clientX - r.left) / r.width * 1344;
+          y = (e.clientY - r.top) / r.height * 622;
+        }
+        if (x < 0 || y < 0 || x > 1344 || y > 622) return null;
         return [Math.round(x), Math.round(y)];
       }
       function 写(e, 点) {

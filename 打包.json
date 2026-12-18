@@ -1,0 +1,9 @@
+{
+  "名字": "EmbersOfTheDeepPrison",
+  "显示名": "深牢余烬",
+  "版本": "0.1.4",
+  "入口": "深牢余烬.jsh",
+  "图标": "assets/图标.ico",
+  "许可": "LICENSE",
+  "运行时": true
+}

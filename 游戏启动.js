@@ -1,7 +1,7 @@
 /*!
  * M188：三个示例共用的「启动器」—— 页面里只写一行 `<script src="游戏启动.js">`。
  *
- * 它做三件事，**每个页面都一样**：
+ * 它做三件事，**页面都走这一份**：
  *   1. 找到 wasm 引擎（两种宿主两个路径，按顺序试）；
  *   2. `fetch` 页面指定的那份游戏源码（`<body data-游戏="xxx.jsh">`）；
  *   3. 交给引擎跑；出错就把错误**显示在页面上**（`#提示`）。
@@ -37,9 +37,10 @@
    *     `Failed to resolve module specifier`（M188 截图验的时候踩到）。 */
   async function 载引擎() {
     const 候选 = [
+      // 原生窗口（`jishi 深牢余烬.jsh`）：引擎与 wasm 素材随运行时 bin 挂载
       { 胶水: "/__jishi/jishi-wasm.js", 引擎: "/__jishi/jishi_wasm.wasm" },
-      // 本目录带一份 0.3.9 的引擎（改名避开浏览器对旧文件的缓存）
-      { 胶水: "./引擎胶水_039.js", 引擎: "./引擎_039.wasm" },
+      // 静态站：与页面同级放一份新版引擎素材时走这条
+      { 胶水: "./jishi-wasm.js", 引擎: "./jishi_wasm.wasm" },
     ];
     let 最后错 = null;
     for (const 套 of 候选) {
